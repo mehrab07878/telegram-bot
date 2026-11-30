@@ -18,7 +18,7 @@ Configure:
 Run:
     python bot.py
 """
-imoprt asyncio
+import asyncio
 import logging
 import os
 import re
