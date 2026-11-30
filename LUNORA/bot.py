@@ -33,7 +33,23 @@ from telegram.constants import ChatType
 from telegram.ext import (
     Application, CommandHandler, MessageHandler, ContextTypes, filters
 )
+import os
+from threading import Thread
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is alive")
+
+def run_dummy_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(('0.0.0.0', port), DummyHandler)
+    server.serve_forever()
+
+# اجرای وب‌سرور در پس‌زمینه
+Thread(target=run_dummy_server, daemon=True).start()
 load_dotenv()
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 DB_PATH = os.getenv("DB_PATH", "lunora.sqlite3")
