@@ -39,8 +39,6 @@ async def main():
 
 # --- بخش چهارم: اجرای برنامه ---
 if name == "main":
-    # اجرای وب‌سرور در یک ترد جداگانه برای باز نگه داشتن پورت
+    # این خطوط باید ۴ تا فاصله از سمت چپ داشته باشند
     Thread(target=run_dummy_server, daemon=True).start()
-    
-    # اجرای تابع اصلی آسینک
     asyncio.run(main())
