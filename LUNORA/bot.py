@@ -18,7 +18,7 @@ Configure:
 Run:
     python bot.py
 """
-
+imoprt asyncio
 import logging
 import os
 import re
@@ -692,7 +692,7 @@ async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE):
     log.exception("Unhandled exception", exc_info=context.error)
 
-def main():
+async def main():
     init_db()
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
@@ -713,7 +713,7 @@ def main():
     app.add_handler(MessageHandler(~filters.TEXT & ~supported_media & ~filters.COMMAND, unsupported))
     app.add_error_handler(error_handler)
     log.info("LUNORA is starting (polling mode)")
-    app.run_polling(allowed_updates=Update.ALL_TYPES)
+    await app.run_polling(allowed_updates=Update.ALL_TYPES)
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
